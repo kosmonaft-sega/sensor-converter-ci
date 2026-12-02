@@ -1,0 +1,14 @@
+# Конфиг gitleaks: используем набор правил по умолчанию (AWS и т.п.)
+# и добавляем собственное правило, чтобы проверить сам сканер на
+# контролируемой строке-«секрете» (DEMO_SECRET_...).
+title = "sensor-converter gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "demo-sensor-token"
+description = "Тестовая строка-секрет для проверки сканера (не настоящий ключ)"
+regex = '''DEMO_SECRET_[A-Za-z0-9]{20}'''
+secretGroup = 0
+tags = ["demo", "test"]
