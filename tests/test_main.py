@@ -55,7 +55,7 @@ class TestConvertToCelsius(unittest.TestCase):
         self.assertEqual(convert_to_celsius(23.5, "C"), 23.5)
 
     def test_fahrenheit_freezing(self):
-        self.assertEqual(convert_to_celsius(32, "F"), 42.0)  # намеренная поломка (demo)
+        self.assertEqual(convert_to_celsius(32, "F"), 0.0)
 
     def test_fahrenheit_boiling(self):
         self.assertEqual(convert_to_celsius(212, "F"), 100.0)
